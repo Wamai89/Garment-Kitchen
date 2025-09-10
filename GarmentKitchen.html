@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garment Kitchen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-gray-900 text-white p-4 flex flex-col md:flex-row justify-between items-center">
+    <h1 class="text-2xl font-bold">Garment Kitchen</h1>
+    <nav class="mt-2 md:mt-0">
+      <ul class="flex flex-wrap gap-4 md:gap-6">
+        <li><a href="#" class="hover:text-yellow-400">Home</a></li>
+        <li><a href="#" class="hover:text-yellow-400">Men</a></li>
+        <li><a href="#" class="hover:text-yellow-400">Women</a></li>
+        <li><a href="#" class="hover:text-yellow-400">Kids</a></li>
+        <li>
+          <button onclick="toggleCart()" class="hover:text-yellow-400">
+            Cart 🛒 <span id="cart-count" class="bg-yellow-500 text-black px-2 rounded-full text-sm">0</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-cover bg-center h-[50vh] flex items-center justify-center text-center text-white"
+           style="background-image: url(https://www.istockphoto.com/);">
+    <h2 class="text-4xl md:text-6xl font-bold bg-black/60 p-4 rounded-lg">
+      We dress, You impress!
+    </h2>
+  </section>
+
+  <!-- Search & Filter Controls -->
+  <section class="p-6 flex flex-col md:flex-row justify-between items-center bg-white shadow-md">
+    <input type="text" id="search" onkeyup="filterProducts()" 
+           placeholder="Search for clothes..." 
+           class="w-full md:w-1/2 p-2 border rounded-lg mb-2 md:mb-0">
+
+    <select id="category" onchange="filterProducts()" 
+            class="p-2 border rounded-lg md:ml-4">
+      <option value="all">All Categories</option>
+      <option value="men">Men</option>
+      <option value="women">Women</option>
+      <option value="kids">Kids</option>
+    </select>
+  </section>
+
+  <!-- Product Section -->
+  <section id="product-list" class="p-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+    <!-- Example Product -->
+    <div class="product bg-white rounded-2xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105 hover:shadow-2xl" data-name="Casual T-Shirt" data-category="men">
+      <div class="relative">
+        <img src="c:\Users\Admin\AppData\Local\Temp\istockphoto-932170474-612x612.jpg" 
+             alt="Casual Shirt" class="w-full h-64 object-cover">
+        <!-- Wishlist Heart -->
+        <button onclick="showToast('Added to Wishlist ❤️')" 
+                class="absolute top-2 right-2 text-red-500 bg-white rounded-full p-2 shadow hover:bg-gray-100 transition">
+          ❤️
+        </button>
+      </div>
+      <div class="p-4 text-center">
+        <h3 class="text-xl font-semibold mb-1">Casual Shirt</h3>
+        <p class="text-gray-800 font-bold text-lg mb-3">Ksh 1,200</p>
+        <div class="flex justify-center gap-2">
+          <button onclick="addToCart('Casual T-Shirt', 1200)" 
+                  class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-yellow-500 transition">
+            Add to Cart
+          </button>
+          <button onclick="showToast('Added to Wishlist ❤️')" 
+                  class="bg-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+            Wishlist
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Another Product -->
+    <div class="product bg-white rounded-2xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105 hover:shadow-2xl" data-name="Denim Jacket" data-category="men">
+      <div class="relative">
+        <img src="c:\Users\Admin\AppData\Local\Temp\istockphoto-181125867-612x612.jpg" 
+             alt="Kids Hoodie" class="w-full h-64 object-cover">
+        <button onclick="showToast('Added to Wishlist ❤️')" 
+                class="absolute top-2 right-2 text-red-500 bg-white rounded-full p-2 shadow hover:bg-gray-100 transition">
+          ❤️
+        </button>
+      </div>
+      <div class="p-4 text-center">
+        <h3 class="text-xl font-semibold mb-1">Kids Hoodie</h3>
+        <p class="text-gray-800 font-bold text-lg mb-3">Ksh 3,500</p>
+        <div class="flex justify-center gap-2">
+          <button onclick="addToCart('Denim Jacket', 3500)" 
+                  class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-yellow-500 transition">
+            Add to Cart
+          </button>
+          <button onclick="showToast('Added to Wishlist ❤️')" 
+                  class="bg-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+            Wishlist
+          </button>
+        </div>
+      </div>
+    </div>
+
+     <div class="product bg-white rounded-2xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105 hover:shadow-2xl" data-name="Denim Jacket" data-category="men">
+      <div class="relative">
+        <img src="c:\Users\Admin\AppData\Local\Temp\istockphoto-181125867-612x612.jpg" 
+             alt="Kids Hoodie" class="w-full h-64 object-cover">
+        <button onclick="showToast('Added to Wishlist ❤️')" 
+                class="absolute top-2 right-2 text-red-500 bg-white rounded-full p-2 shadow hover:bg-gray-100 transition">
+          ❤️
+        </button>
+      </div>
+      <div class="p-4 text-center">
+        <h3 class="text-xl font-semibold mb-1">Kids Hoodie</h3>
+        <p class="text-gray-800 font-bold text-lg mb-3">Ksh 3,500</p>
+        <div class="flex justify-center gap-2">
+          <button onclick="addToCart('Denim Jacket', 3500)" 
+                  class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-yellow-500 transition">
+            Add to Cart
+          </button>
+          <button onclick="showToast('Added to Wishlist ❤️')" 
+                  class="bg-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+            Wishlist
+          </button>
+        </div>
+      </div>
+    </div>
+ <div class="product bg-white rounded-2xl shadow-lg overflow-hidden transform transition duration-500 hover:scale-105 hover:shadow-2xl" data-name="Denim Jacket" data-category="men">
+      <div class="relative">
+        <img src="c:\Users\Admin\AppData\Local\Temp\istockphoto-181125867-612x612.jpg" 
+             alt="Kids Hoodie" class="w-full h-64 object-cover">
+        <button onclick="showToast('Added to Wishlist ❤️')" 
+                class="absolute top-2 right-2 text-red-500 bg-white rounded-full p-2 shadow hover:bg-gray-100 transition">
+          ❤️
+        </button>
+      </div>
+      <div class="p-4 text-center">
+        <h3 class="text-xl font-semibold mb-1">Kids Hoodie</h3>
+        <p class="text-gray-800 font-bold text-lg mb-3">Ksh 3,500</p>
+        <div class="flex justify-center gap-2">
+          <button onclick="addToCart('Denim Jacket', 3500)" 
+                  class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-yellow-500 transition">
+            Add to Cart
+          </button>
+          <button onclick="showToast('Added to Wishlist ❤️')" 
+                  class="bg-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+            Wishlist
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+  </section>
+
+  <!-- Overlay -->
+  <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden transition-opacity duration-500 z-40" onclick="toggleCart()"></div>
+
+  <!-- Cart Section -->
+  <section id="cart" 
+    class="fixed top-0 right-0 w-full md:w-1/3 h-full bg-white shadow-lg p-6 overflow-y-auto transform translate-x-full transition-transform duration-500 ease-in-out z-50">
+    <h2 class="text-2xl font-bold mb-4">Your Cart</h2>
+    <ul id="cart-items" class="space-y-3"></ul>
+    <p id="cart-total" class="mt-4 font-bold">Total: Ksh 0</p>
+    <button onclick="checkout()" class="mt-4 bg-yellow-500 text-black px-4 py-2 rounded-lg w-full hover:bg-yellow-600 transition">
+      Checkout
+    </button>
+    <button onclick="toggleCart()" class="mt-2 bg-gray-800 text-white px-4 py-2 rounded-lg w-full hover:bg-gray-600 transition">
+      Close
+    </button>
+  </section>
+
+  <!-- Success Popup -->
+  <div id="success-popup" 
+       class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg opacity-0 pointer-events-none transition-all duration-500 ease-in-out z-50">
+    ✅ Order placed successfully!
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 flex flex-col space-y-2 z-50"></div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white text-center p-6 mt-10">
+    <p>&copy; 2025 Fashion Hub | All Rights Reserved</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    let cart = [];
+    let cartVisible = false;
+
+    function toggleCart() {
+      const cartEl = document.getElementById("cart");
+      const overlay = document.getElementById("overlay");
+
+      if (cartVisible) {
+        cartEl.classList.add("translate-x-full");
+        cartEl.classList.remove("translate-x-0");
+        overlay.classList.add("hidden");
+      } else {
+        cartEl.classList.add("translate-x-0");
+        cartEl.classList.remove("translate-x-full");
+        overlay.classList.remove("hidden");
+      }
+
+      cartVisible = !cartVisible;
+    }
+
+    function addToCart(product, price) {
+      const existing = cart.find(item => item.product === product);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ product, price, quantity: 1 });
+      }
+      updateCart();
+      showToast(`${product} added to cart! ✅`);
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cart-items");
+      const cartCount = document.getElementById("cart-count");
+      const cartTotal = document.getElementById("cart-total");
+
+      cartItems.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        cartItems.innerHTML += `
+          <li class="flex justify-between items-center border-b pb-2">
+            <span>${item.product} - Ksh ${item.price} x ${item.quantity} = Ksh ${subtotal}</span>
+            <div class="flex space-x-2">
+              <button onclick="changeQuantity(${index}, -1)" class="px-2 bg-gray-300 rounded">-</button>
+              <button onclick="changeQuantity(${index}, 1)" class="px-2 bg-gray-300 rounded">+</button>
+              <button onclick="removeFromCart(${index})" class="text-red-500">❌</button>
+            </div>
+          </li>
+        `;
+      });
+
+      cartCount.innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartTotal.innerText = "Total: Ksh " + total;
+    }
+
+    function changeQuantity(index, amount) {
+      cart[index].quantity += amount;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+      } else {
+        cart = [];
+        updateCart();
+        toggleCart();
+
+        const popup = document.getElementById("success-popup");
+        popup.classList.remove("opacity-0", "pointer-events-none", "-translate-y-10");
+        popup.classList.add("opacity-100", "translate-y-0");
+
+        setTimeout(() => {
+          popup.classList.remove("opacity-100", "translate-y-0");
+          popup.classList.add("opacity-0", "pointer-events-none", "-translate-y-10");
+        }, 3000);
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "bg-gray-900 text-white px-4 py-2 rounded shadow-lg opacity-0 transform translate-x-10 transition-all duration-500";
+      toast.innerText = message;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove("opacity-0", "translate-x-10");
+        toast.classList.add("opacity-100", "translate-x-0");
+      }, 100);
+
+      setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-x-0");
+        toast.classList.add("opacity-0", "translate-x-10");
+        setTimeout(() => container.removeChild(toast), 500);
+      }, 3000);
+    }
+
+    function filterProducts() {
+      const search = document.getElementById("search").value.toLowerCase();
+      const category = document.getElementById("category").value;
+      const products = document.querySelectorAll(".product");
+
+      products.forEach(product => {
+        const name = product.getAttribute("data-name").toLowerCase();
+        const prodCategory = product.getAttribute("data-category");
+
+        const matchesSearch = name.includes(search);
+        const matchesCategory = category === "all" || category === prodCategory;
+
+        product.style.display = matchesSearch && matchesCategory ? "block" : "none";
+      });
+    }
+  </script>
+
+</body>
+</html>
